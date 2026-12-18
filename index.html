@@ -786,6 +786,10 @@ function viewHome(el) {
         <button id="apkUp">⬆ Neue APK bereitstellen</button>
       </div>
       ${s.app ? `<p style="margin:8px 0 4px">Bereitgestellt: <b>Version ${esc(s.app.version)}</b> · ${fmt(s.app.date)} · ${s.app.size} MB${s.app.source ? ' · über ' + esc(s.app.source) : ''}${s.app.notes ? ' · ' + esc(s.app.notes) : ''}</p>
+        <p style="margin:8px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <a id="apkDl" href="${esc(s.app.url)}&amp;confirm=t" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:#fff;border-radius:7px;padding:8px 14px;text-decoration:none">⬇ APK herunterladen (ACnote-${esc(s.app.version)}.apk)</a>
+          <button class="sec" id="apkLink" title="Download-Link kopieren, z. B. zum Verschicken an ein neues Tablet">🔗 Link kopieren</button>
+        </p>
         ${(() => {
           const old = usrAct.filter(u => u.appVersion && cmpVer(u.appVersion, s.app.version) < 0);
           return old.length
@@ -819,6 +823,12 @@ function viewHome(el) {
       <p style="color:var(--warn);font-size:13px;margin-bottom:0">Der Schlüssel wird nur jetzt angezeigt. Danach baut GitHub bei „Run workflow“ die App und stellt sie automatisch für die Tablets bereit.</p>`,
       [{ label: 'Fertig' }]);
     $('#tokCp', m.el).onclick = () => { $('#tokV', m.el).select(); document.execCommand('copy'); toast('Kopiert'); };
+  };
+  if ($('#apkLink')) $('#apkLink').onclick = () => {
+    const t = document.createElement('input');
+    t.value = D.status.app.url + '&confirm=t';
+    document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    toast('Link kopiert');
   };
   if ($('#apkClear')) $('#apkClear').onclick = async () => {
     if (!(await confirmBox('Update zurückziehen', 'Die Tablets zeigen danach keinen Update-Hinweis mehr an. Bereits installierte Versionen bleiben.', 'Zurückziehen'))) return;
