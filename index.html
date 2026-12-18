@@ -749,6 +749,8 @@ function pickGroups(current) {
 }
 
 /* =============================================================== Übersicht */
+/* Adresse der Browser-Version (Repo acnote-web neben acnote-verwaltung) */
+const WEB_URL = /\.github\.io$/.test(location.hostname) ? location.origin + '/acnote-web/' : 'https://acnotes.github.io/acnote-web/';
 function viewHome(el) {
   const s = D.status;
   const act = D.docs.filter(d => d.active && d.status !== 'zu gross');
@@ -803,11 +805,19 @@ function viewHome(el) {
       </div>
     </div>
 
+    <div class="card" style="margin-bottom:12px">
+      <b>Web-App für die Benutzer</b>
+      <p style="color:var(--muted);margin:4px 0 8px">Browser-Version von ACnote – Anmeldung mit Benutzername (und PIN) wie auf dem Tablet. Diesen Link den Benutzern weitergeben.</p>
+      <div class="urlbox"><input id="webIn" readonly value="${esc(WEB_URL)}"><button class="sec" id="webCp">Kopieren</button>
+        <a href="${esc(WEB_URL)}" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:#fff;border-radius:7px;padding:8px 14px;text-decoration:none;white-space:nowrap">Öffnen ↗</a></div>
+    </div>
+
     <div class="card">
       <b>Adresse für die Tablet-App</b>
       <p style="color:var(--muted);margin:4px 0 8px">Diese URL gehört in <code>config.js</code> der Tablet-App (SERVER_URL).</p>
       <div class="urlbox"><input id="urlIn" readonly value="${esc(s.url || '')}"><button class="sec" id="urlCp">Kopieren</button></div>
     </div>`;
+  $('#webCp').onclick = () => { $('#webIn').select(); document.execCommand('copy'); toast('Kopiert'); };
   $('#urlCp').onclick = () => { $('#urlIn').select(); document.execCommand('copy'); toast('Kopiert'); };
   $('#admPw').onclick = openAdminPw;
   if ($('#depTok')) $('#depTok').onclick = async () => {
